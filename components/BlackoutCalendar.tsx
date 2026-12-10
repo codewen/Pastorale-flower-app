@@ -66,6 +66,7 @@ export function BlackoutCalendar({
   const entryMap = useMemo(() => entryByDate(entries), [entries]);
 
   const [selectedDate, setSelectedDate] = useState<Date | undefined>();
+  const [displayedMonth, setDisplayedMonth] = useState(today);
   const [disablePickup, setDisablePickup] = useState(true);
   const [disableDelivery, setDisableDelivery] = useState(true);
   const [pickupStartHour, setPickupStartHour] = useState<string>("");
@@ -88,6 +89,7 @@ export function BlackoutCalendar({
   const openEditor = (date: Date) => {
     if (isBefore(date, today)) return;
     setSelectedDate(date);
+    setDisplayedMonth(date);
     const iso = dateToIso(date);
     const entry = entryMap.get(iso);
     if (entry) {
@@ -186,7 +188,8 @@ export function BlackoutCalendar({
           mode="single"
           selected={selectedDate}
           onSelect={(date) => date && openEditor(date)}
-          month={selectedDate ?? today}
+          month={displayedMonth}
+          onMonthChange={setDisplayedMonth}
           fromDate={today}
           toDate={maxDate}
           disabled={{ before: today, after: maxDate }}
